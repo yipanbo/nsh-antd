@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "packages": [
+    {
+      "name": "nsh-antd",
+      "version": "0.1.0",
+      "path": "../..",
+      "module": "nsh-antd"
+    }
+  ]
+}

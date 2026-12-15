@@ -1,0 +1,12 @@
+{
+  "name": "nsh-antd gallery",
+  "id": "com.example.nshantdgallery",
+  "version": "1.0.0",
+  "build": 1,
+  "theme": "../../themes/antd.json",
+  "dependencies": {
+    "nsh-antd": {
+      "path": "../.."
+    }
+  }
+}

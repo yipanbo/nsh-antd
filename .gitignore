@@ -1,0 +1,23 @@
+# Rust build output
+/target/
+**/target/
+Cargo.lock
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# NSH generated files
+.nsh/
+**/.nsh/
+*.nsh-build/
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
