@@ -46,7 +46,18 @@
 
 ### TSX App
 
-在 `nsh.json` 里加本地路径依赖，以及（可选）自带主题：
+本项目已发布到 [crates.io](https://crates.io/crates/nsh-antd)。作为 Rust nshm，在 `nsh.json` 里按版本引入，以及（可选）自带主题：
+
+```jsonc
+{
+  "dependencies": {
+    "nsh-antd": "^0.1"
+  },
+  "theme": "<拉取到的 crate 路径>/themes/antd.json"
+}
+```
+
+开发时也可以直接用本地 clone：
 
 ```jsonc
 {
@@ -68,11 +79,16 @@ import { Button, Input, Space } from "nsh-antd";
 </Space>
 ```
 
-> 本地路径依赖是最简单的起步方式。发布后可用 `"nsh-antd": "0.1"`（crates.io）或 Git URL。
-
 ### Rust App
 
 在 `Cargo.toml` 加依赖：
+
+```toml
+[dependencies]
+nsh-antd = "0.1"
+```
+
+从本地 clone 开发时改用路径依赖：
 
 ```toml
 [dependencies]

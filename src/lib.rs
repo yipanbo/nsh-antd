@@ -11,11 +11,11 @@ pub mod display;
 pub mod display_data;
 pub mod ecosystem;
 pub mod feedback;
-pub mod layout;
-pub mod layout_data;
 pub mod form;
 pub mod higher_layout;
 pub mod imperative_notice;
+pub mod layout;
+pub mod layout_data;
 pub mod navigation;
 pub mod navigation_view;
 pub mod numeric;
@@ -33,18 +33,14 @@ pub use data_entry::{
 pub use datetime::{
     DatePicker, DatePickerEvent, DatePickerProps, TimePicker, TimePickerEvent, TimePickerProps,
 };
-pub use display_data::{
-    Avatar, AvatarGroup, AvatarGroupProps, AvatarProps, Collapse, CollapseProps, Popover,
-    PopoverProps, Tab, TabEvent, TabProps, Tabs, TabsProps, TabsVariant, Tooltip, TooltipProps,
-    Tree, TreeNode, TreeEvent, TreeProps,
-};
 pub use display::{
     Badge, BadgeProps, Empty, EmptyProps, PresetColor, Statistic, StatisticProps, Tag, TagEvent,
     TagProps,
 };
-pub use feedback::{
-    Alert, AlertEvent, AlertProps, FeedbackTone, Progress, ProgressProps, ProgressStatus, Result,
-    ResultProps, Spin, SpinProps,
+pub use display_data::{
+    Avatar, AvatarGroup, AvatarGroupProps, AvatarProps, Collapse, CollapseProps, Popover,
+    PopoverProps, Tab, TabEvent, TabProps, Tabs, TabsProps, TabsVariant, Tooltip, TooltipProps,
+    Tree, TreeEvent, TreeNode, TreeProps,
 };
 pub use ecosystem::{
     Cascader, CascaderEvent, CascaderOption, CascaderProps, Chart, ChartProps, CodeBlock,
@@ -52,28 +48,30 @@ pub use ecosystem::{
     MarkdownProps, Mentions, MentionsEvent, MentionsProps, TreeSelect, TreeSelectEvent,
     TreeSelectProps, Upload, UploadFile, UploadProps,
 };
+pub use feedback::{
+    Alert, AlertEvent, AlertProps, FeedbackTone, Progress, ProgressProps, ProgressStatus, Result,
+    ResultProps, Spin, SpinProps,
+};
 pub use form::{Form, FormItem, FormItemProps, FormLayout, FormProps};
 pub use higher_layout::{
     AntdConfig, Col, ColProps, ConfigProvider, ConfigProviderProps, Content, ContentProps, Footer,
     FooterProps, Header, HeaderProps, Layout, LayoutProps, Row, RowAlign, RowJustify, RowProps,
-    Sider, SiderProps, Splitter, SplitterPane, SplitterPaneProps, SplitterProps, StatisticCountdown,
-    StatisticCountdownProps, Transfer, TransferItem, TransferProps, current_primary,
-    primary_from_hex,
+    Sider, SiderProps, Splitter, SplitterPane, SplitterPaneProps, SplitterProps,
+    StatisticCountdown, StatisticCountdownProps, Transfer, TransferItem, TransferProps,
+    current_primary, primary_from_hex,
 };
 pub use imperative_notice::{
-    MessageHost, MessageHostProps, NotificationHost, NotificationHostProps, NoticeOptions,
-    message, notification,
+    MessageHost, MessageHostProps, NoticeOptions, NotificationHost, NotificationHostProps, message,
+    notification,
 };
 pub use layout::{
-    Card, CardProps, Divider, DividerProps, Space, SpaceAlign, SpaceDirection, SpaceProps, SpaceSize,
+    Card, CardProps, Divider, DividerProps, Space, SpaceAlign, SpaceDirection, SpaceProps,
+    SpaceSize,
 };
 pub use layout_data::{
     Comment, CommentProps, Descriptions, DescriptionsItem, DescriptionsProps, Image, ImageProps,
     List, ListItem, ListProps, QRCode, QRCodeProps, Segmented, SegmentedEvent, SegmentedProps,
     Table, TableColumn, TableProps, TableRow, Timeline, TimelineItem, TimelineProps,
-};
-pub use overlay_data::{
-    Calendar, CalendarEvent, CalendarProps, Carousel, CarouselEvent, CarouselProps,
 };
 pub use navigation::{
     Drawer, DrawerEvent, DrawerPlacement, DrawerProps, Dropdown, DropdownProps, Menu, MenuEvent,
@@ -83,13 +81,16 @@ pub use navigation::{
 pub use navigation_view::{
     Affix, AffixProps, Anchor, AnchorEvent, AnchorLink, AnchorProps, Breadcrumb, BreadcrumbItem,
     BreadcrumbProps, FloatButton, FloatButtonEvent, FloatButtonProps, Message, MessageProps,
-    NoticeTone, Notification, NotificationEvent, NotificationProps, Skeleton, SkeletonProps, StepItem,
-    Steps, StepsDirection, StepsProps, Tour, TourEvent, TourProps, TourStep, Watermark,
+    NoticeTone, Notification, NotificationEvent, NotificationProps, Skeleton, SkeletonProps,
+    StepItem, Steps, StepsDirection, StepsProps, Tour, TourEvent, TourProps, TourStep, Watermark,
     WatermarkProps,
 };
 pub use numeric::{
-    InputNumber, InputNumberEvent, InputNumberProps, Rate, RateEvent, RateProps, Slider, SliderEvent,
-    SliderProps,
+    InputNumber, InputNumberEvent, InputNumberProps, Rate, RateEvent, RateProps, Slider,
+    SliderEvent, SliderProps,
+};
+pub use overlay_data::{
+    Calendar, CalendarEvent, CalendarProps, Carousel, CarouselEvent, CarouselProps,
 };
 pub use picker::{ColorPicker, ColorPickerEvent, ColorPickerProps};
 pub use selection::{
@@ -206,7 +207,8 @@ fn native(registry: &mut Registry) {
     registry.register::<DataGrid>();
     registry.register::<nsh_base::DataTable>();
     // Interactive charts: nsh/base's plot family (Line/Area/Bar/Pie/...).
-    registry.register::<nsh_base::plot::Plot>()
+    registry
+        .register::<nsh_base::plot::Plot>()
         .register::<nsh_base::plot::Line>()
         .register::<nsh_base::plot::Area>()
         .register::<nsh_base::plot::Bar>()

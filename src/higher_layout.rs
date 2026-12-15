@@ -332,11 +332,7 @@ pub fn Splitter(props: SplitterProps) -> impl IntoElement {
     group
         .disabled(props.disabled)
         .handle_style(|s| s.bg(tokens::border()))
-        .handle_thumb_style(|s| {
-            s.bg(tokens::text_tertiary())
-                .rounded_full()
-                .opacity(0.0)
-        })
+        .handle_thumb_style(|s| s.bg(tokens::text_tertiary()).rounded_full().opacity(0.0))
         .h(px(320.0))
         .border_1()
         .border_color(tokens::border())
@@ -382,7 +378,11 @@ fn render_transfer_column(title: &str, items: &[TransferItem], selected: bool) -
         .bg(tokens::fill())
         .border_b_1()
         .border_color(tokens::split())
-        .child(text(title.to_string()).text_size(px(tokens::FONT_SIZE)).font_weight(FontWeight(600)));
+        .child(
+            text(title.to_string())
+                .text_size(px(tokens::FONT_SIZE))
+                .font_weight(FontWeight(600)),
+        );
     col = col.child(head);
     let list = view().flex_col().p(px(tokens::SPACING_XS)).gap(px(4.0));
     let mut list = list;
@@ -395,7 +395,11 @@ fn render_transfer_column(title: &str, items: &[TransferItem], selected: bool) -
                 .px(px(tokens::SPACING_XS))
                 .py(px(6.0))
                 .rounded(px(tokens::BORDER_RADIUS_SM))
-                .bg(if selected { tokens::primary_tint() } else { AdaptiveColor::TRANSPARENT })
+                .bg(if selected {
+                    tokens::primary_tint()
+                } else {
+                    AdaptiveColor::TRANSPARENT
+                })
                 .child(text(item.title.clone()).text_size(px(tokens::FONT_SIZE))),
         );
     }
@@ -410,14 +414,13 @@ pub fn Transfer(props: TransferProps) -> impl IntoElement {
     let ds = props.data_source.get();
     let targets = props.target_keys.get();
     let is_target = move |k: &str| targets.iter().any(|t| t == k);
-    let (left, right): (Vec<_>, Vec<_>) = ds
-        .iter()
-        .cloned()
-        .partition(|item| !is_target(&item.key));
+    let (left, right): (Vec<_>, Vec<_>) =
+        ds.iter().cloned().partition(|item| !is_target(&item.key));
 
-    let titles = props.titles.get().unwrap_or_else(|| {
-        vec!["Source".to_string(), "Target".to_string()]
-    });
+    let titles = props
+        .titles
+        .get()
+        .unwrap_or_else(|| vec!["Source".to_string(), "Target".to_string()]);
     let l_title = titles.first().cloned().unwrap_or_else(|| "Source".into());
     let r_title = titles.get(1).cloned().unwrap_or_else(|| "Target".into());
 
@@ -459,8 +462,7 @@ fn countdown_label(target: &str) -> String {
     let parsed = NaiveDateTime::parse_from_str(s, "%Y-%m-%dT%H:%M:%S")
         .or_else(|_| NaiveDateTime::parse_from_str(s, "%Y-%m-%dT%H:%M"))
         .or_else(|_| {
-            NaiveDate::parse_from_str(s, "%Y-%m-%d")
-                .map(|d| d.and_hms_opt(0, 0, 0).unwrap())
+            NaiveDate::parse_from_str(s, "%Y-%m-%d").map(|d| d.and_hms_opt(0, 0, 0).unwrap())
         });
     let Ok(target) = parsed else {
         return "--:--:--:--".to_string();

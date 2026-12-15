@@ -5,8 +5,8 @@
 //! These have no behavioral layer in `nsh/base` (or AntD's behavior is pure
 //! layout), so the visual structure lives here directly.
 
-use nsh_core::prelude::*;
 use nsh_core::element::ImageSrc;
+use nsh_core::prelude::*;
 
 use crate::tokens;
 
@@ -45,7 +45,11 @@ pub fn Table(props: TableProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     let rows = props.data_source.get();
     let bordered = props.bordered.get();
     let border = if bordered { px(1.0) } else { px(0.0) };
-    let border_color = if bordered { tokens::border() } else { AdaptiveColor::TRANSPARENT };
+    let border_color = if bordered {
+        tokens::border()
+    } else {
+        AdaptiveColor::TRANSPARENT
+    };
 
     view()
         .flex_col()
@@ -56,7 +60,11 @@ pub fn Table(props: TableProps, _cx: Scope<NoEvent>) -> impl IntoElement {
         .overflow_hidden()
         // header
         .child({
-            let mut header = view().flex_row().bg(tokens::fill()).border_b(px(1.0)).border_color(tokens::border());
+            let mut header = view()
+                .flex_row()
+                .bg(tokens::fill())
+                .border_b(px(1.0))
+                .border_color(tokens::border());
             for col in &columns {
                 header = header.child(
                     view()
@@ -119,37 +127,46 @@ pub struct DescriptionsProps {
 pub fn Descriptions(props: DescriptionsProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     let items = props.items.get();
     let per_row = props.column.get().max(1) as usize;
-    let mut table = view().flex_col().w_full().border(px(1.0)).border_color(tokens::border()).rounded_md();
+    let mut table = view()
+        .flex_col()
+        .w_full()
+        .border(px(1.0))
+        .border_color(tokens::border())
+        .rounded_md();
     for chunk in items.chunks(per_row) {
-        let mut row = view().flex_row().border_b(px(1.0)).border_color(tokens::border());
+        let mut row = view()
+            .flex_row()
+            .border_b(px(1.0))
+            .border_color(tokens::border());
         for item in chunk {
-            row = row.child(
-                view()
-                    .flex_1()
-                    .flex_row()
-                    .min_w(px(160.0))
-                    .border_r(px(1.0))
-                    .border_color(tokens::border()),
-            )
-            .child(
-                view()
-                    .w(px(100.0))
-                    .px(px(12.0))
-                    .py(px(8.0))
-                    .bg(tokens::fill())
-                    .text_size(px(tokens::FONT_SIZE))
-                    .text_color(tokens::text_secondary())
-                    .child(nsh_core::element::text(item.label.clone())),
-            )
-            .child(
-                view()
-                    .flex_1()
-                    .px(px(12.0))
-                    .py(px(8.0))
-                    .text_size(px(tokens::FONT_SIZE))
-                    .text_color(tokens::text())
-                    .child(nsh_core::element::text(item.value.clone())),
-            );
+            row = row
+                .child(
+                    view()
+                        .flex_1()
+                        .flex_row()
+                        .min_w(px(160.0))
+                        .border_r(px(1.0))
+                        .border_color(tokens::border()),
+                )
+                .child(
+                    view()
+                        .w(px(100.0))
+                        .px(px(12.0))
+                        .py(px(8.0))
+                        .bg(tokens::fill())
+                        .text_size(px(tokens::FONT_SIZE))
+                        .text_color(tokens::text_secondary())
+                        .child(nsh_core::element::text(item.label.clone())),
+                )
+                .child(
+                    view()
+                        .flex_1()
+                        .px(px(12.0))
+                        .py(px(8.0))
+                        .text_size(px(tokens::FONT_SIZE))
+                        .text_color(tokens::text())
+                        .child(nsh_core::element::text(item.value.clone())),
+                );
         }
         table = table.child(row);
     }
@@ -186,7 +203,13 @@ pub fn Timeline(props: TimelineProps, _cx: Scope<NoEvent>) -> impl IntoElement {
                 .w(px(24.0))
                 .flex_col()
                 .items_center()
-                .child(view().size(px(10.0)).rounded_full().bg(tokens::primary()).mt(px(6.0)))
+                .child(
+                    view()
+                        .size(px(10.0))
+                        .rounded_full()
+                        .bg(tokens::primary())
+                        .mt(px(6.0)),
+                )
                 .child({
                     let line = view().w(px(2.0)).flex_1().bg(tokens::border());
                     if last { line.opacity(0.0) } else { line }
@@ -332,7 +355,12 @@ pub enum SegmentedEvent {
 pub fn Segmented(props: SegmentedProps, cx: Scope<SegmentedEvent>) -> impl IntoElement {
     let options = props.options.get();
     let selected = props.value.get();
-    let mut row = view().flex_row().p(px(3.0)).bg(tokens::fill()).rounded_md().gap(px(2.0));
+    let mut row = view()
+        .flex_row()
+        .p(px(3.0))
+        .bg(tokens::fill())
+        .rounded_md()
+        .gap(px(2.0));
     for (i, option) in options.iter().enumerate() {
         let active = i == selected;
         let label = option.clone();
@@ -343,7 +371,8 @@ pub fn Segmented(props: SegmentedProps, cx: Scope<SegmentedEvent>) -> impl IntoE
             .text_size(px(tokens::FONT_SIZE))
             .on_press(move |_: &()| cx.emit(SegmentedEvent::Change(i)));
         seg = if active {
-            seg.bg(tokens::background_elevated()).text_color(tokens::primary())
+            seg.bg(tokens::background_elevated())
+                .text_color(tokens::primary())
         } else {
             seg.text_color(tokens::text_secondary())
         };
@@ -414,12 +443,22 @@ pub fn QRCode(props: QRCodeProps, _cx: Scope<NoEvent>) -> impl IntoElement {
         Ok(c) => {
             let colors = c.to_colors();
             let n = (colors.len() as f64).sqrt().round() as usize;
-            (n, colors.into_iter().map(|x| x == qrcode::Color::Dark).collect())
+            (
+                n,
+                colors
+                    .into_iter()
+                    .map(|x| x == qrcode::Color::Dark)
+                    .collect(),
+            )
         }
         Err(_) => (0, Vec::new()),
     };
 
-    let margin = if props.include_margin.get() { 4usize } else { 0 };
+    let margin = if props.include_margin.get() {
+        4usize
+    } else {
+        0
+    };
     let side = modules + margin * 2;
     let cell = if side > 0 { size / side as f32 } else { size };
 
@@ -435,19 +474,11 @@ pub fn QRCode(props: QRCodeProps, _cx: Scope<NoEvent>) -> impl IntoElement {
             } else {
                 false
             };
-            line = line.child(
-                view()
-                    .size(px(cell))
-                    .bg(if dark { black } else { white }),
-            );
+            line = line.child(view().size(px(cell)).bg(if dark { black } else { white }));
         }
         grid = grid.child(line);
     }
-    view()
-        .p(px(8.0))
-        .bg(white)
-        .rounded_md()
-        .child(grid)
+    view().p(px(8.0)).bg(white).rounded_md().child(grid)
 }
 
 // ---------------------------------------------------------------------------

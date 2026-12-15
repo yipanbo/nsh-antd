@@ -16,7 +16,9 @@ fn parse_date(s: &str) -> Option<DateTime> {
     if let Ok(dt) = NaiveDateTime::parse_from_str(s, "%Y-%m-%dT%H:%M") {
         return Some(DateTime::from(dt));
     }
-    NaiveDate::parse_from_str(s, "%Y-%m-%d").ok().map(DateTime::from)
+    NaiveDate::parse_from_str(s, "%Y-%m-%d")
+        .ok()
+        .map(DateTime::from)
 }
 
 fn parse_time(s: &str) -> Option<TimeOfDay> {
@@ -60,14 +62,22 @@ pub enum DatePickerEvent {
     Change(Option<SharedString>),
 }
 
-fn trigger_label(value: &Option<SharedString>, placeholder: &Option<SharedString>, range: bool) -> SharedString {
+fn trigger_label(
+    value: &Option<SharedString>,
+    placeholder: &Option<SharedString>,
+    range: bool,
+) -> SharedString {
     if let Some(v) = value {
         return v.clone();
     }
     if let Some(p) = placeholder {
         return p.clone();
     }
-    if range { "请选择日期区间".into() } else { "请选择日期".into() }
+    if range {
+        "请选择日期区间".into()
+    } else {
+        "请选择日期".into()
+    }
 }
 
 /// AntD `DatePicker`: calendar popup from `nsh/base`, AntD trigger look.
@@ -78,7 +88,11 @@ pub fn DatePicker(props: DatePickerProps, cx: Scope<DatePickerEvent>) -> impl In
         Some(dt) => DatePickerValue::Controlled(dt),
         None => DatePickerValue::Uncontrolled,
     };
-    let label = trigger_label(&props.value.get(), &props.placeholder.get(), props.range.get());
+    let label = trigger_label(
+        &props.value.get(),
+        &props.placeholder.get(),
+        props.range.get(),
+    );
 
     nsh_base::date_picker()
         .value(picker_value)
@@ -99,7 +113,11 @@ pub fn DatePicker(props: DatePickerProps, cx: Scope<DatePickerEvent>) -> impl In
         .on_change(move |picked: &PickedDate| {
             let text = picked
                 .value
-                .format(if props.show_time.get() { "%Y-%m-%dT%H:%M" } else { "%Y-%m-%d" })
+                .format(if props.show_time.get() {
+                    "%Y-%m-%dT%H:%M"
+                } else {
+                    "%Y-%m-%d"
+                })
                 .map(|s| s.to_string())
                 .or_else(|| None);
             cx.emit(DatePickerEvent::Change(text.map(Into::into)));
@@ -189,4 +207,68 @@ pub fn TimePicker(props: TimePickerProps, cx: Scope<TimePickerEvent>) -> impl In
                 .text_size(px(tokens::FONT_SIZE_SM))
                 .text_color(tokens::text_tertiary()),
         )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parse_date_accepts_iso_date_and_datetime() {
+        let day = parse_date("2026-12-15").unwrap();
+        assert_eq!(
+            day,
+            DateTime::from(NaiveDate::from_ymd_opt(2026, 12, 15).unwrap())
+        );
+
+        let dt = parse_date("2026-12-15T09:30").unwrap();
+        assert_eq!(
+            dt,
+            DateTime::from(
+                NaiveDate::from_ymd_opt(2026, 12, 15)
+                    .unwrap()
+                    .and_hms_opt(9, 30, 0)
+                    .unwrap()
+            )
+        );
+    }
+
+    #[test]
+    fn parse_date_trims_and_rejects_invalid() {
+        assert!(parse_date("  2026-01-02  ").is_some());
+        assert!(parse_date("not-a-date").is_none());
+        assert!(parse_date("2026-13-01").is_none());
+        assert!(parse_date("").is_none());
+    }
+
+    #[test]
+    fn parse_time_accepts_hm_and_hms() {
+        assert_eq!(
+            parse_time("09:05"),
+            Some(TimeOfDay::from(NaiveTime::from_hms_opt(9, 5, 0).unwrap()))
+        );
+        assert_eq!(
+            parse_time("23:59:58"),
+            Some(TimeOfDay::from(
+                NaiveTime::from_hms_opt(23, 59, 58).unwrap()
+            ))
+        );
+    }
+
+    #[test]
+    fn parse_time_rejects_invalid() {
+        assert!(parse_time("25:00").is_none());
+        assert!(parse_time("9am").is_none());
+        assert!(parse_time("").is_none());
+    }
+
+    #[test]
+    fn trigger_label_prefers_value_then_placeholder_then_default() {
+        let value: Option<SharedString> = Some("2026-12-15".into());
+        let placeholder: Option<SharedString> = Some("Pick a day".into());
+        assert_eq!(trigger_label(&value, &placeholder, false), "2026-12-15");
+        assert_eq!(trigger_label(&None, &placeholder, false), "Pick a day");
+        assert_eq!(trigger_label(&None, &None, false), "请选择日期");
+        assert_eq!(trigger_label(&None, &None, true), "请选择日期区间");
+    }
 }

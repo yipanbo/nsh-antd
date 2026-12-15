@@ -44,10 +44,15 @@ pub fn Calendar(props: CalendarProps, cx: Scope<CalendarEvent>) -> impl IntoElem
     nsh_base::calendar()
         .value(cal_value)
         .header_style(|s| s.text_color(tokens::text()).text_size(px(16.0)))
-        .item_style(|s| s.text_size(px(tokens::FONT_SIZE)).text_color(tokens::text()))
+        .item_style(|s| {
+            s.text_size(px(tokens::FONT_SIZE))
+                .text_color(tokens::text())
+        })
         .on_change(move |date: &nsh_base::Date| {
             if let nsh_base::Date::Single(Some(d)) = date {
-                cx.emit(CalendarEvent::Change(SharedString::from(d.format("%Y-%m-%d").to_string())));
+                cx.emit(CalendarEvent::Change(SharedString::from(
+                    d.format("%Y-%m-%d").to_string(),
+                )));
             }
         })
 }

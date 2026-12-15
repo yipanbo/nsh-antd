@@ -196,7 +196,13 @@ pub fn Drawer(props: DrawerProps, cx: Scope<DrawerEvent>) -> impl IntoElement {
                 ),
         );
     }
-    panel = panel.child(view().flex_1().px(px(24.0)).py(px(16.0)).child(props.children));
+    panel = panel.child(
+        view()
+            .flex_1()
+            .px(px(24.0))
+            .py(px(16.0))
+            .child(props.children),
+    );
     if let Some(footer) = props.footer.get() {
         panel = panel.child(
             view()
@@ -377,8 +383,8 @@ pub fn Popconfirm(props: PopconfirmProps, cx: Scope<PopconfirmEvent>) -> impl In
                         .rounded_md(),
                 ),
         );
-    let mut el = nsh_base::popover()
-        .popup_style(|s| s.bg(tokens::background_elevated()).rounded_md());
+    let mut el =
+        nsh_base::popover().popup_style(|s| s.bg(tokens::background_elevated()).rounded_md());
     if let Some(trigger) = props.trigger.get() {
         el = el.trigger(trigger.element());
     }

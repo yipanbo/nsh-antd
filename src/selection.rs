@@ -3,8 +3,8 @@
 //! Behavior (press, roving focus, popup placement, a11y) comes from
 //! `nsh/base`; this module supplies the Ant Design look.
 
-use nsh_core::prelude::*;
 use nsh_base::{SelectItem, SelectValue};
+use nsh_core::prelude::*;
 
 use crate::tokens;
 
@@ -47,16 +47,23 @@ pub fn Radio(props: RadioProps, cx: Scope<RadioEvent>) -> impl IntoElement {
                 .size(px(16.0))
                 .rounded_full()
                 .border_1()
-                .border_color(move || if checked() { tokens::primary() } else { tokens::border() })
+                .border_color(move || {
+                    if checked() {
+                        tokens::primary()
+                    } else {
+                        tokens::border()
+                    }
+                })
                 .bg(AdaptiveColor::TRANSPARENT)
                 .items_center()
                 .justify_center()
-                .child(
-                    view()
-                        .size(px(8.0))
-                        .rounded_full()
-                        .bg(move || if checked() { tokens::primary() } else { AdaptiveColor::TRANSPARENT }),
-                ),
+                .child(view().size(px(8.0)).rounded_full().bg(move || {
+                    if checked() {
+                        tokens::primary()
+                    } else {
+                        AdaptiveColor::TRANSPARENT
+                    }
+                })),
         )
         .child(
             nsh_core::element::text(move || props.label.get())
@@ -92,7 +99,12 @@ pub fn RadioGroup(props: RadioGroupProps, _cx: Scope<NoEvent>) -> impl IntoEleme
     let group = nsh_base::radio_group()
         .accessibility_label(props.label)
         .gap(px(8.0));
-    if vertical() { group.flex_col() } else { group.flex_row() }.child(props.children)
+    if vertical() {
+        group.flex_col()
+    } else {
+        group.flex_row()
+    }
+    .child(props.children)
 }
 
 // ---------------------------------------------------------------------------
@@ -159,7 +171,10 @@ pub fn Select(props: SelectProps, cx: Scope<SelectEvent>) -> impl IntoElement {
                 .border_color(tokens::border())
                 .rounded(px(tokens::BORDER_RADIUS))
         })
-        .item_style(|s| s.text_color(tokens::text()).text_size(px(tokens::FONT_SIZE)))
+        .item_style(|s| {
+            s.text_color(tokens::text())
+                .text_size(px(tokens::FONT_SIZE))
+        })
         .on_change(move |v: &Option<SharedString>| cx.emit(SelectEvent::Change(v.clone())))
         .trigger(
             view()

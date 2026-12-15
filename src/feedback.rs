@@ -178,22 +178,27 @@ pub struct SpinProps {
 /// AntD `Spin`: a simple loading indicator with an optional tip.
 #[component]
 pub fn Spin(props: SpinProps) -> impl IntoElement {
-    view().flex_row().items_center().gap(px(8.0)).child(
-        view()
-            .size(px(props.size.get()))
-            .rounded_full()
-            .border_2()
-            .border_color(tokens::primary().opacity(0.2))
-            .child(
-                text("◌")
-                    .text_size(px(props.size.get()))
-                    .text_color(tokens::primary()),
-            ),
-    ).child(
-        text(move || props.tip.get().unwrap_or_default())
-            .text_size(px(tokens::FONT_SIZE))
-            .text_color(tokens::text().opacity(0.65)),
-    )
+    view()
+        .flex_row()
+        .items_center()
+        .gap(px(8.0))
+        .child(
+            view()
+                .size(px(props.size.get()))
+                .rounded_full()
+                .border_2()
+                .border_color(tokens::primary().opacity(0.2))
+                .child(
+                    text("◌")
+                        .text_size(px(props.size.get()))
+                        .text_color(tokens::primary()),
+                ),
+        )
+        .child(
+            text(move || props.tip.get().unwrap_or_default())
+                .text_size(px(tokens::FONT_SIZE))
+                .text_color(tokens::text().opacity(0.65)),
+        )
 }
 
 /// Props of [`Result`].

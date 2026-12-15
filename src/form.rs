@@ -37,7 +37,10 @@ pub struct FormProps {
 /// AntD `Form`: a spaced stack of `Form.Item`s.
 #[component]
 pub fn Form(props: FormProps, _cx: Scope<NoEvent>) -> impl IntoElement {
-    view().flex_col().gap(px(props.gap.get())).child(props.children)
+    view()
+        .flex_col()
+        .gap(px(props.gap.get()))
+        .child(props.children)
 }
 
 /// Props of [`Form.Item`].
@@ -86,14 +89,26 @@ pub fn FormItem(props: FormItemProps, _cx: Scope<NoEvent>) -> impl IntoElement {
         || props.layout.get() == Some(FormLayout::Inline);
     let label = props.label.get();
     let label_node = label.map(|text| {
-        label_view(text, props.required.get(), if horizontal { Some(props.label_width.get()) } else { None })
+        label_view(
+            text,
+            props.required.get(),
+            if horizontal {
+                Some(props.label_width.get())
+            } else {
+                None
+            },
+        )
     });
 
     let control = view().flex_col().gap(px(4.0)).child(props.children);
     let help = props.help.get().map(|text| {
         nsh_core::element::text(move || text.clone())
             .text_size(px(tokens::FONT_SIZE_SM))
-            .text_color(if props.error.get() { tokens::error() } else { tokens::text_secondary() })
+            .text_color(if props.error.get() {
+                tokens::error()
+            } else {
+                tokens::text_secondary()
+            })
     });
 
     let body = match help {
@@ -102,7 +117,12 @@ pub fn FormItem(props: FormItemProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     };
 
     match (horizontal, label_node) {
-        (true, Some(l)) => view().flex_row().items_center().gap(px(8.0)).child(l).child(body),
+        (true, Some(l)) => view()
+            .flex_row()
+            .items_center()
+            .gap(px(8.0))
+            .child(l)
+            .child(body),
         (_, Some(l)) => view().flex_col().gap(px(6.0)).child(l).child(body),
         (_, None) => body,
     }

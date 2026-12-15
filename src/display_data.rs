@@ -89,7 +89,13 @@ pub fn Tab(props: TabProps, cx: Scope<TabEvent>) -> impl IntoElement {
         .justify_center()
         .gap(px(8.0))
         .text_size(px(tokens::FONT_SIZE))
-        .text_color(move || if selected { tokens::primary() } else { tokens::text_secondary() })
+        .text_color(move || {
+            if selected {
+                tokens::primary()
+            } else {
+                tokens::text_secondary()
+            }
+        })
         .child(nsh_core::element::text(move || props.label.get()))
 }
 
@@ -170,20 +176,19 @@ pub fn CollapseItem(props: CollapseItemProps, _cx: Scope<NoEvent>) -> impl IntoE
     nsh_base::accordion_item()
         .value(props.key)
         .child(
-            nsh_base::accordion_header()
-                .child(
-                    nsh_base::accordion_trigger()
-                        .flex_row()
-                        .items_center()
-                        .justify_between()
-                        .h(px(48.0))
-                        .px(px(16.0))
-                        .bg(tokens::fill())
-                        .rounded_md()
-                        .text_size(px(tokens::FONT_SIZE))
-                        .text_color(tokens::text())
-                        .child(nsh_core::element::text(move || props.title.get())),
-                ),
+            nsh_base::accordion_header().child(
+                nsh_base::accordion_trigger()
+                    .flex_row()
+                    .items_center()
+                    .justify_between()
+                    .h(px(48.0))
+                    .px(px(16.0))
+                    .bg(tokens::fill())
+                    .rounded_md()
+                    .text_size(px(tokens::FONT_SIZE))
+                    .text_color(tokens::text())
+                    .child(nsh_core::element::text(move || props.title.get())),
+            ),
         )
         .child(
             nsh_base::accordion_panel()
@@ -261,11 +266,7 @@ pub fn Popover(props: PopoverProps, _cx: Scope<NoEvent>) -> impl IntoElement {
         );
     }
     let mut el = nsh_base::popover()
-        .popup_style(|s| {
-            s.shadow_lg()
-                .border(px(1.0))
-                .border_color(tokens::border())
-        });
+        .popup_style(|s| s.shadow_lg().border(px(1.0)).border_color(tokens::border()));
     if let Some(trigger) = props.trigger.get() {
         el = el.trigger(trigger.element());
     }
@@ -317,5 +318,8 @@ pub fn Tree(props: TreeProps, cx: Scope<TreeEvent>) -> impl IntoElement {
         .items(move || to_base_nodes(&props.tree_data.get()))
         .h(px(320.0))
         .on_selected_change(move |key: &SharedString| cx.emit(TreeEvent::Select(key.clone())))
-        .item_style(|s| s.text_size(px(tokens::FONT_SIZE)).text_color(tokens::text()))
+        .item_style(|s| {
+            s.text_size(px(tokens::FONT_SIZE))
+                .text_color(tokens::text())
+        })
 }

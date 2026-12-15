@@ -47,7 +47,9 @@ fn swatch(color: Option<Hsla>) -> impl IntoElement {
         .border_1()
         .border_color(tokens::border())
         .bg(move || -> AdaptiveColor {
-            color.map(Into::into).unwrap_or_else(|| hsla(0.0, 0.0, 1.0, 1.0).into())
+            color
+                .map(Into::into)
+                .unwrap_or_else(|| hsla(0.0, 0.0, 1.0, 1.0).into())
         })
 }
 
@@ -55,7 +57,10 @@ fn swatch(color: Option<Hsla>) -> impl IntoElement {
 #[component]
 pub fn ColorPicker(props: ColorPickerProps, cx: Scope<ColorPickerEvent>) -> impl IntoElement {
     let value = props.value.get();
-    let initial = value.as_ref().and_then(|s| parse_hex(s)).unwrap_or_else(|| hsla(0.616, 0.9, 0.54, 1.0));
+    let initial = value
+        .as_ref()
+        .and_then(|s| parse_hex(s))
+        .unwrap_or_else(|| hsla(0.616, 0.9, 0.54, 1.0));
 
     nsh_base::color_picker()
         .value(value.as_ref().and_then(|s| parse_hex(s)))
@@ -105,7 +110,10 @@ pub fn ColorPicker(props: ColorPickerProps, cx: Scope<ColorPickerEvent>) -> impl
                 .thumb_style(|s| s.size(px(12.0)).rounded_full()),
         )
         .child(
-            view().flex_row().items_center().gap(px(8.0))
+            view()
+                .flex_row()
+                .items_center()
+                .gap(px(8.0))
                 .child(swatch(value.as_ref().and_then(|s| parse_hex(s))))
                 .child(
                     nsh_base::color_field()

@@ -3,8 +3,8 @@
 //! Behavior comes from `nsh/base`'s NumberInput and Slider. Rate is drawn
 //! with native views but keeps AntD's half-star look and keyboard support.
 
-use nsh_core::prelude::*;
 use nsh_base::SliderValue;
+use nsh_core::prelude::*;
 
 use crate::tokens;
 
@@ -204,8 +204,18 @@ pub fn Rate(props: RateProps, cx: Scope<RateEvent>) -> impl IntoElement {
     for i in 1..=count {
         let filled = value >= i as f64;
         let half = props.allow_half.get() && !filled && value >= i as f64 - 0.5;
-        let glyph = if half { "★" } else if filled { "★" } else { "☆" };
-        let color = if filled || half { tokens::warning() } else { tokens::border() };
+        let glyph = if half {
+            "★"
+        } else if filled {
+            "★"
+        } else {
+            "☆"
+        };
+        let color = if filled || half {
+            tokens::warning()
+        } else {
+            tokens::border()
+        };
         let (cx_ref, index) = (cx.clone(), i);
         let star = nsh_core::element::text(glyph)
             .text_size(px(size))

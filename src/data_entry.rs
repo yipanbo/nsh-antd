@@ -102,12 +102,12 @@ pub fn TextArea(props: TextAreaProps, cx: Scope<TextAreaEvent>) -> impl IntoElem
             nsh_core::element::input()
                 .multiline(true)
                 .placeholder(move || {
-            props
-                .placeholder
-                .get()
-                .map(|s| s.to_string())
-                .unwrap_or_default()
-        })
+                    props
+                        .placeholder
+                        .get()
+                        .map(|s| s.to_string())
+                        .unwrap_or_default()
+                })
                 .value(move || props.value.get().map(|s| s.to_string()).unwrap_or_default())
                 .on_change(move |value: &str| cx.emit(TextAreaEvent::Change(value.into())))
                 .text_color(tokens::text())
@@ -154,10 +154,11 @@ pub fn Checkbox(props: CheckboxProps, cx: Scope<CheckboxEvent>) -> impl IntoElem
                 .indeterminate(|s| s.bg(color).border_color(color))
         })
         .indicator(
-            view()
-                .items_center()
-                .justify_center()
-                .child(text("✓").text_size(px(12.0)).text_color(tokens::text_inverse())),
+            view().items_center().justify_center().child(
+                text("✓")
+                    .text_size(px(12.0))
+                    .text_color(tokens::text_inverse()),
+            ),
         )
         .on_change(move |checked: &bool| cx.emit(CheckboxEvent::Change(*checked)))
         .child(

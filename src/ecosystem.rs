@@ -84,7 +84,11 @@ pub fn Cascader(props: CascaderProps, cx: Scope<CascaderEvent>) -> impl IntoElem
                 .border_1()
                 .border_color(tokens::border())
                 .rounded(px(tokens::BORDER_RADIUS))
-                .child(text(path).text_size(px(tokens::FONT_SIZE)).text_color(tokens::text())),
+                .child(
+                    text(path)
+                        .text_size(px(tokens::FONT_SIZE))
+                        .text_color(tokens::text()),
+                ),
         )
         .child(
             nsh_base::tree()
@@ -93,8 +97,13 @@ pub fn Cascader(props: CascaderProps, cx: Scope<CascaderEvent>) -> impl IntoElem
                 .border_1()
                 .border_color(tokens::border())
                 .rounded(px(tokens::BORDER_RADIUS))
-                .on_selected_change(move |v: &SharedString| cx.emit(CascaderEvent::Change(v.clone())))
-                .item_style(|s| s.text_size(px(tokens::FONT_SIZE)).text_color(tokens::text())),
+                .on_selected_change(move |v: &SharedString| {
+                    cx.emit(CascaderEvent::Change(v.clone()))
+                })
+                .item_style(|s| {
+                    s.text_size(px(tokens::FONT_SIZE))
+                        .text_color(tokens::text())
+                }),
         )
 }
 
@@ -162,8 +171,13 @@ pub fn TreeSelect(props: TreeSelectProps, cx: Scope<TreeSelectEvent>) -> impl In
                 .border_1()
                 .border_color(tokens::border())
                 .rounded(px(tokens::BORDER_RADIUS))
-                .on_selected_change(move |k: &SharedString| cx.emit(TreeSelectEvent::Change(k.clone())))
-                .item_style(|s| s.text_size(px(tokens::FONT_SIZE)).text_color(tokens::text())),
+                .on_selected_change(move |k: &SharedString| {
+                    cx.emit(TreeSelectEvent::Change(k.clone()))
+                })
+                .item_style(|s| {
+                    s.text_size(px(tokens::FONT_SIZE))
+                        .text_color(tokens::text())
+                }),
         )
 }
 
@@ -217,7 +231,11 @@ pub fn Mentions(props: MentionsProps, cx: Scope<MentionsEvent>) -> impl IntoElem
             .on_change(move |v: &str| cx.emit(MentionsEvent::Change(v.to_string().into()))),
     );
     if let Some(value) = props.value.get() {
-        el = el.child(text(value).text_size(px(tokens::FONT_SIZE_SM)).text_color(tokens::text_secondary()));
+        el = el.child(
+            text(value)
+                .text_size(px(tokens::FONT_SIZE_SM))
+                .text_color(tokens::text_secondary()),
+        );
     }
     let options = props.options.get();
     if !options.is_empty() {
@@ -270,22 +288,23 @@ pub struct UploadProps {
 /// per-file status from `fileList`.
 #[component]
 pub fn Upload(props: UploadProps) -> impl IntoElement {
-    let el = view()
-        .flex_col()
-        .gap(px(tokens::SPACING_MD))
-        .child(
-            view()
-                .flex_col()
-                .items_center()
-                .justify_center()
-                .h(px(120.0))
-                .gap(px(8.0))
-                .border_1()
-                .border_color(tokens::border())
-                .rounded(px(tokens::BORDER_RADIUS))
-                .bg(tokens::background())
-                .child(text(props.hint.get()).text_size(px(tokens::FONT_SIZE)).text_color(tokens::text_secondary())),
-        );
+    let el = view().flex_col().gap(px(tokens::SPACING_MD)).child(
+        view()
+            .flex_col()
+            .items_center()
+            .justify_center()
+            .h(px(120.0))
+            .gap(px(8.0))
+            .border_1()
+            .border_color(tokens::border())
+            .rounded(px(tokens::BORDER_RADIUS))
+            .bg(tokens::background())
+            .child(
+                text(props.hint.get())
+                    .text_size(px(tokens::FONT_SIZE))
+                    .text_color(tokens::text_secondary()),
+            ),
+    );
     let mut list = view().flex_col().gap(px(6.0));
     for file in props.file_list.get() {
         let status = file.status.unwrap_or_else(|| "done".into());
@@ -295,7 +314,11 @@ pub fn Upload(props: UploadProps) -> impl IntoElement {
             _ => tokens::text(),
         };
         let mut row = view().flex_row().items_center().justify_between();
-        row = row.child(text(file.name).text_size(px(tokens::FONT_SIZE)).text_color(tokens::text()));
+        row = row.child(
+            text(file.name)
+                .text_size(px(tokens::FONT_SIZE))
+                .text_color(tokens::text()),
+        );
         if let Some(pct) = file.percent {
             row = row.child(
                 text(format!("{:.0}%", pct))
@@ -303,7 +326,11 @@ pub fn Upload(props: UploadProps) -> impl IntoElement {
                     .text_color(color),
             );
         } else {
-            row = row.child(text(status).text_size(px(tokens::FONT_SIZE_SM)).text_color(color));
+            row = row.child(
+                text(status)
+                    .text_size(px(tokens::FONT_SIZE_SM))
+                    .text_color(color),
+            );
         }
         list = list.child(row);
     }
@@ -430,7 +457,11 @@ pub fn Chart(props: ChartProps) -> impl IntoElement {
     let data = props.data.get();
     let max = data.iter().copied().fold(0.0f32, f32::max).max(1.0);
     let labels = props.labels.get().unwrap_or_default();
-    let mut bars = view().flex_row().items_end().gap(px(8.0)).h(px(props.height.get() - 24.0));
+    let mut bars = view()
+        .flex_row()
+        .items_end()
+        .gap(px(8.0))
+        .h(px(props.height.get() - 24.0));
     for (i, &value) in data.iter().enumerate() {
         let h = (value / max * 200.0).max(2.0);
         let mut col = view().flex_col().items_center().gap(px(4.0)).flex_1();
@@ -438,11 +469,19 @@ pub fn Chart(props: ChartProps) -> impl IntoElement {
             view()
                 .w(relative(0.7))
                 .h(px(h))
-                .bg(if i % 2 == 0 { tokens::primary() } else { tokens::info() })
+                .bg(if i % 2 == 0 {
+                    tokens::primary()
+                } else {
+                    tokens::info()
+                })
                 .rounded_t(px(tokens::BORDER_RADIUS_SM)),
         );
         if let Some(label) = labels.get(i) {
-            col = col.child(text(label.clone()).text_size(px(tokens::FONT_SIZE_SM)).text_color(tokens::text_secondary()));
+            col = col.child(
+                text(label.clone())
+                    .text_size(px(tokens::FONT_SIZE_SM))
+                    .text_color(tokens::text_secondary()),
+            );
         }
         bars = bars.child(col);
     }
@@ -520,7 +559,11 @@ pub fn DataGrid(props: DataGridProps) -> impl IntoElement {
                 .flex_1()
                 .px(px(tokens::SPACING_XS))
                 .py(px(tokens::SPACING_XS))
-                .child(text(col.clone()).text_size(px(tokens::FONT_SIZE)).font_weight(FontWeight(600))),
+                .child(
+                    text(col.clone())
+                        .text_size(px(tokens::FONT_SIZE))
+                        .font_weight(FontWeight(600)),
+                ),
         );
     }
     el = el.child(header);
@@ -535,7 +578,11 @@ pub fn DataGrid(props: DataGridProps) -> impl IntoElement {
                     .flex_1()
                     .px(px(tokens::SPACING_XS))
                     .py(px(tokens::SPACING_XS))
-                    .child(text(cell.clone()).text_size(px(tokens::FONT_SIZE)).text_color(tokens::text())),
+                    .child(
+                        text(cell.clone())
+                            .text_size(px(tokens::FONT_SIZE))
+                            .text_color(tokens::text()),
+                    ),
             );
         }
         el = el.child(rv);

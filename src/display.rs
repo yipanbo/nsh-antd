@@ -116,11 +116,7 @@ pub fn Tag(props: TagProps, cx: Scope<TagEvent>) -> impl IntoElement {
         row = row.child(
             nsh_base::button()
                 .on_press(move |_: &()| cx.emit(TagEvent::Close))
-                .child(
-                    text("×")
-                        .text_size(px(14.0))
-                        .text_color(color.opacity(0.7)),
-                ),
+                .child(text("×").text_size(px(14.0)).text_color(color.opacity(0.7))),
         );
     }
     row
@@ -136,15 +132,17 @@ pub struct EmptyProps {
 /// AntD `Empty`: an empty-state placeholder.
 #[component]
 pub fn Empty(props: EmptyProps) -> impl IntoElement {
-    view().flex_col().items_center().gap(px(12.0)).py(px(32.0)).child(
-        text("○")
-            .text_size(px(48.0))
-            .text_color(tokens::border()),
-    ).child(
-        text(move || props.description.get().unwrap_or_else(|| "No Data".into()))
-            .text_size(px(tokens::FONT_SIZE))
-            .text_color(tokens::text().opacity(0.45)),
-    )
+    view()
+        .flex_col()
+        .items_center()
+        .gap(px(12.0))
+        .py(px(32.0))
+        .child(text("○").text_size(px(48.0)).text_color(tokens::border()))
+        .child(
+            text(move || props.description.get().unwrap_or_else(|| "No Data".into()))
+                .text_size(px(tokens::FONT_SIZE))
+                .text_color(tokens::text().opacity(0.45)),
+        )
 }
 
 /// Props of [`Statistic`].
@@ -159,22 +157,29 @@ pub struct StatisticProps {
 /// AntD `Statistic`: a title and a prominent value.
 #[component]
 pub fn Statistic(props: StatisticProps) -> impl IntoElement {
-    view().flex_col().gap(px(4.0)).child(
-        text(move || props.title.get())
-            .text_size(px(tokens::FONT_SIZE))
-            .text_color(tokens::text().opacity(0.65)),
-    ).child(
-        view().flex_row().items_center().gap(px(4.0))
-            .child(
-                text(move || props.value.get())
-                    .text_size(px(tokens::FONT_SIZE_3XL))
-                    .font_weight(FontWeight(600))
-                    .text_color(tokens::text()),
-            )
-            .child(
-                text(move || props.suffix.get().unwrap_or_default())
-                    .text_size(px(tokens::FONT_SIZE_LG))
-                    .text_color(tokens::text().opacity(0.65)),
-            ),
-    )
+    view()
+        .flex_col()
+        .gap(px(4.0))
+        .child(
+            text(move || props.title.get())
+                .text_size(px(tokens::FONT_SIZE))
+                .text_color(tokens::text().opacity(0.65)),
+        )
+        .child(
+            view()
+                .flex_row()
+                .items_center()
+                .gap(px(4.0))
+                .child(
+                    text(move || props.value.get())
+                        .text_size(px(tokens::FONT_SIZE_3XL))
+                        .font_weight(FontWeight(600))
+                        .text_color(tokens::text()),
+                )
+                .child(
+                    text(move || props.suffix.get().unwrap_or_default())
+                        .text_size(px(tokens::FONT_SIZE_LG))
+                        .text_color(tokens::text().opacity(0.65)),
+                ),
+        )
 }

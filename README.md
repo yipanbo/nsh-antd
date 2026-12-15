@@ -46,7 +46,18 @@ Ant Design components for [Native Shell (NSH)](https://nsh.dev) — **one Rust i
 
 ### TSX app
 
-Add the module as a local path dependency and (optionally) the bundled theme to your `nsh.json`:
+The library is published on [crates.io](https://crates.io/crates/nsh-antd). Since it is a Rust nshm, add it by version and (optionally) the bundled theme to your `nsh.json`:
+
+```jsonc
+{
+  "dependencies": {
+    "nsh-antd": "^0.1"
+  },
+  "theme": "<path to the fetched crate>/themes/antd.json"
+}
+```
+
+Or use a local clone while developing:
 
 ```jsonc
 {
@@ -68,11 +79,16 @@ import { Button, Input, Space } from "nsh-antd";
 </Space>
 ```
 
-> Path dependencies are the simplest way to start. For a published crate, use `"nsh-antd": "0.1"` once the package is on crates.io, or point at a Git URL.
-
 ### Rust app
 
 Add the crate to `Cargo.toml`:
+
+```toml
+[dependencies]
+nsh-antd = "0.1"
+```
+
+Use a path dependency instead when working from a local clone:
 
 ```toml
 [dependencies]

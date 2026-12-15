@@ -23,8 +23,8 @@ use std::cell::RefCell;
 use std::time::Duration;
 
 use nsh_base::{
-    Anchor, ToastManager, ToastMotion, ToastOptions, ToastStackState, ToastTransitionStatus,
-    toast, toast_stack,
+    Anchor, ToastManager, ToastMotion, ToastOptions, ToastStackState, ToastTransitionStatus, toast,
+    toast_stack,
 };
 use nsh_core::{prelude::*, time::now};
 
@@ -79,15 +79,24 @@ fn next_id() -> u64 {
 }
 
 /// Push a notice into a manager. Returns its id.
-fn push(kind: Kind, tone: NoticeTone, content: SharedString, description: Option<SharedString>, duration: Option<f64>) -> u64 {
+fn push(
+    kind: Kind,
+    tone: NoticeTone,
+    content: SharedString,
+    description: Option<SharedString>,
+    duration: Option<f64>,
+) -> u64 {
     let id = next_id();
-    let timeout = duration.and_then(|ms| {
-        (ms.is_finite() && ms >= 0.0).then(|| Duration::from_secs_f64(ms / 1000.0))
-    });
+    let timeout = duration
+        .and_then(|ms| (ms.is_finite() && ms >= 0.0).then(|| Duration::from_secs_f64(ms / 1000.0)));
     with_manager(kind, |m| {
         m.push(
             id,
-            NoticePayload { tone, content, description },
+            NoticePayload {
+                tone,
+                content,
+                description,
+            },
             ToastOptions::timeout(timeout),
             now(),
         );
@@ -178,7 +187,9 @@ impl message {
 
     /// Begin the exit transition of every mounted message.
     pub fn destroy() {
-        with_manager(Kind::Message, |m| { m.dismiss_all(now()); });
+        with_manager(Kind::Message, |m| {
+            m.dismiss_all(now());
+        });
     }
 }
 
@@ -225,7 +236,9 @@ impl notification {
 
     /// Begin the exit transition of every mounted notification.
     pub fn destroy() {
-        with_manager(Kind::Notification, |m| { m.dismiss_all(now()); });
+        with_manager(Kind::Notification, |m| {
+            m.dismiss_all(now());
+        });
     }
 }
 
@@ -267,7 +280,11 @@ fn tone_glyph(tone: NoticeTone) -> &'static str {
 }
 
 /// Render one notice as an AntD-styled card inside a `Toast`.
-fn notice_toast(item: ReadSignal<VisibleNotice>, kind: Kind, notification_style: bool) -> impl IntoElement {
+fn notice_toast(
+    item: ReadSignal<VisibleNotice>,
+    kind: Kind,
+    notification_style: bool,
+) -> impl IntoElement {
     let id = item.get().id;
     let tone = item.get().tone;
     let color = tone_color(tone);
@@ -283,7 +300,9 @@ fn notice_toast(item: ReadSignal<VisibleNotice>, kind: Kind, notification_style:
             })
         })
         .on_dismiss_request(move || {
-            with_manager(kind, |m| { m.dismiss(&id, now()); });
+            with_manager(kind, |m| {
+                m.dismiss(&id, now());
+            });
         })
         .flex_row()
         .items_start()

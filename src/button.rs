@@ -123,7 +123,12 @@ pub fn Button(props: ButtonProps, cx: Scope<ButtonEvent>) -> impl IntoElement {
         })
         .border_1()
         .border_color(move || {
-            if filled() || matches!(props.variant.get(), ButtonVariant::Text | ButtonVariant::Link) {
+            if filled()
+                || matches!(
+                    props.variant.get(),
+                    ButtonVariant::Text | ButtonVariant::Link
+                )
+            {
                 AdaptiveColor::TRANSPARENT
             } else if props.danger.get() {
                 accent()

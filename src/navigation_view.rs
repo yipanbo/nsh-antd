@@ -325,7 +325,11 @@ pub fn Notification(props: NotificationProps, cx: Scope<NotificationEvent>) -> i
     head = head.child(
         nsh_base::button()
             .on_press(move |_: &()| cx.emit(NotificationEvent::Close))
-            .child(text("×").text_size(px(14.0)).text_color(tokens::text_tertiary())),
+            .child(
+                text("×")
+                    .text_size(px(14.0))
+                    .text_color(tokens::text_tertiary()),
+            ),
     );
     card = card.child(head);
     if let Some(desc) = props.description.get() {
@@ -370,7 +374,11 @@ pub enum AnchorEvent {
 pub fn Anchor(props: AnchorProps, cx: Scope<AnchorEvent>) -> impl IntoElement {
     let links = props.links.get();
     let active = props.active_key.get();
-    let mut col = view().flex_col().gap(px(4.0)).border_l(px(1.0)).border_color(tokens::border());
+    let mut col = view()
+        .flex_col()
+        .gap(px(4.0))
+        .border_l(px(1.0))
+        .border_color(tokens::border());
     for link in links.iter() {
         let key = link.key.clone();
         let selected = link.key == active.clone().unwrap_or_default();
@@ -420,7 +428,11 @@ pub struct WatermarkProps {
 pub fn Watermark(props: WatermarkProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     let content = props.content.get();
     let opacity = props.opacity.get();
-    let mut overlay = view().absolute().inset(px(0.0)).flex_col().justify_between();
+    let mut overlay = view()
+        .absolute()
+        .inset(px(0.0))
+        .flex_col()
+        .justify_between();
     for _ in 0..props.rows.get() {
         let mut row = view().flex_row().justify_between();
         for _ in 0..props.cols.get() {
