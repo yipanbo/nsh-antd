@@ -1,6 +1,6 @@
 [package]
 name = "nsh-antd"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 license = "MIT"
 description = "Ant Design component library for Native Shell (one Rust nshm, Rust + TSX)"
